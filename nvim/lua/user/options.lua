@@ -42,6 +42,7 @@ local options = {
   textwidth = 80,
   colorcolumn = "+1", -- highlight 81th column
   formatoptions = "qrn1",
+  winborder = "rounded",
 }
 
 vim.opt.shortmess:append "c"
