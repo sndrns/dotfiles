@@ -5,6 +5,8 @@
 .cache/
 *.pyc
 pyrightconfig.json
+.null-ls*
+.mypy_cache
 
 # node
 node_modules/
