@@ -34,6 +34,17 @@ M.setup = function()
   }
 
   vim.diagnostic.config(config)
+
+  local capabilities = vim.lsp.protocol.make_client_capabilities()
+
+  local status_ok, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
+  if status_ok then
+    capabilities = cmp_nvim_lsp.default_capabilities(capabilities)
+  end
+
+  vim.lsp.config("*", {
+    capabilities = capabilities,
+  })
 end
 
 local function lsp_highlight_document(client)
@@ -113,14 +124,5 @@ M.on_attach = function(client, bufnr)
   lsp_keymaps(bufnr)
   lsp_highlight_document(client)
 end
-
-local capabilities = vim.lsp.protocol.make_client_capabilities()
-
-local status_ok, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
-if not status_ok then
-  return
-end
-
-M.capabilities = cmp_nvim_lsp.default_capabilities(capabilities)
 
 return M
