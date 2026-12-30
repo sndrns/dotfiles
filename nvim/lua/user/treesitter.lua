@@ -1,31 +1,19 @@
-local status_ok, configs = pcall(require, "nvim-treesitter.configs")
-if not status_ok then
-  return
-end
+local treesitter = require("nvim-treesitter")
 
-configs.setup {
-  ensure_installed = "all",
-  sync_install = false,
-  ignore_install = { "" }, -- List of parsers to ignore installing
-  highlight = {
-    enable = true, -- false will disable the whole extension
-    disable = { "yaml" }, -- list of language that will be disabled
-    additional_vim_regex_highlighting = true,
-  },
-  indent = { enable = true, disable = { "python", "yaml" } },
+treesitter.setup()
 
-  -- rainbow
-  rainbow = {
-    enable = true,
-    -- disable = { "jsx", "cpp" }, list of languages you want to disable the plugin for
-    extended_mode = true, -- Also highlight non-bracket delimiters like html tags, boolean or table: lang -> boolean
-    max_file_lines = nil, -- Do not enable for files with more than n lines, int
-    -- colors = {}, -- table of hex strings
-    -- termcolors = {} -- table of colour name strings
-  },
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function(event)
+    local filetype = vim.bo[event.buf].filetype
+    local lang = vim.treesitter.language.get_lang(filetype)
+    if not lang or #vim.api.nvim_get_runtime_file("parser/" .. lang .. ".*", false) == 0 then
+      return
+    end
 
-  -- autopairs
-  autopairs = {
-    enable = true,
-  },
-}
+    vim.treesitter.start(event.buf, lang)
+
+    if filetype ~= "python" then
+      vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+  end,
+})
