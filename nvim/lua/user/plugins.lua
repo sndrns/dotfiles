@@ -76,7 +76,7 @@ return packer.startup(function(use)
   use { 'nvim-telescope/telescope-fzf-native.nvim', run = 'make' } -- native sorter for telescope
 
   -- Treesitter
-  use { "nvim-treesitter/nvim-treesitter", branch = 'master', lazy = false, run = ":TSUpdate" }
+  use { "nvim-treesitter/nvim-treesitter", branch = 'main', lazy = false, run = ":TSUpdate" }
   use { "HiPhish/rainbow-delimiters.nvim", tag = "v0.9.1" } -- rainbow parentheses
 
   -- Autopairs, integrates with both cmp and treesitter
